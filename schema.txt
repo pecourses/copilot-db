@@ -1,0 +1,23 @@
+users (id, name, email, role, created_at)
+
+events(id, title, description, date, location, max_attendees, category_id, created_at)
+
+categories(id, name)
+
+registrations(id, user_id, event_id, status, registered_at)
+
+tags(id, name)
+
+events_to_tags(event_id, tag_id)
+
+
+
+events n:1 categories
+
+events m:n tags =>
+  events_to_tags n:1 events
+  events_to_tags n:1 tags
+
+users m:n events (status, registered_at) =>
+  users 1:n registrations
+  events 1:n registrations
